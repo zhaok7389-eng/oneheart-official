@@ -3,6 +3,24 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Building2, GraduationCap, Landmark, ArrowRight, CheckCircle } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 }
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1
+    }
+  }
+};
 
 const solutions = [
   {
@@ -12,6 +30,7 @@ const solutions = [
     subtitle: 'Enterprise Solutions',
     description: '为品牌企业提供从市场洞察到落地执行的全链路出海支持，降低试错成本，加速全球化进程。',
     gradient: 'from-blue-500 to-cyan-500',
+    bgGradient: 'from-blue-500/20 to-cyan-500/20',
     features: [
       '目标市场深度调研与消费者洞察',
       '产品本土化适配性评估',
@@ -33,6 +52,7 @@ const solutions = [
     subtitle: 'Education Partnership',
     description: '将实战经验转化为教育资产，与高校共建跨境电商人才培养体系，为行业输送实战型人才。',
     gradient: 'from-violet-500 to-purple-500',
+    bgGradient: 'from-violet-500/20 to-purple-500/20',
     features: [
       '实训基地共建',
       '课程体系开发',
@@ -53,7 +73,8 @@ const solutions = [
     title: '产业服务',
     subtitle: 'Industry Services',
     description: '为产业园区和行业协会提供数据洞察与决策支持，助力区域跨境电商产业发展。',
-    gradient: 'from-orange-500 to-amber-500',
+    gradient: 'from-amber-500 to-orange-500',
+    bgGradient: 'from-amber-500/20 to-orange-500/20',
     features: [
       '区域产业分析报告',
       '人才供需对接服务',
@@ -72,62 +93,74 @@ const solutions = [
 
 export default function SolutionsPage() {
   return (
-    <main className="overflow-hidden">
-      {/* ==================== HERO ==================== */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-gradient">
-        {/* Background Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <motion.div
-            className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full"
-            style={{
-              background: 'radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%)',
-            }}
-            animate={{ scale: [1, 1.1, 1], rotate: [0, 45, 0] }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          />
-          <motion.div
-            className="absolute bottom-0 -left-32 w-[400px] h-[400px] rounded-full"
-            style={{
-              background: 'radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%)',
-            }}
-            animate={{ scale: [1.1, 1, 1.1] }}
-            transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </div>
+    <div className="bg-[#0a0a0f] min-h-screen">
+      <Navbar />
 
-        <div className="container-custom relative z-10">
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28">
+        {/* Background Effects */}
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900" />
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-indigo-600/15 rounded-full blur-[100px]" />
+
+        {/* Grid Pattern */}
+        <div
+          className="absolute inset-0 opacity-[0.02]"
+          style={{
+            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+                             linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+            backgroundSize: '64px 64px'
+          }}
+        />
+
+        <div className="container mx-auto px-6 relative z-10">
           <motion.div
             className="max-w-3xl mx-auto text-center"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
           >
-            <span className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-violet-700 bg-violet-100/80 backdrop-blur-sm rounded-full border border-violet-200/50 mb-6">
-              Solutions
-            </span>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 tracking-tight leading-[1.1] mb-6">
-              全方位
-              <span className="bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient">
+            <motion.div
+              variants={fadeInUp}
+              className="inline-flex items-center px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full border border-white/10 mb-6"
+            >
+              <span className="text-indigo-400 text-sm font-medium">Solutions</span>
+            </motion.div>
+
+            <motion.h1
+              variants={fadeInUp}
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6"
+            >
+              <span className="text-white">全方位</span>
+              <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                 解决方案
               </span>
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-600 leading-relaxed">
+            </motion.h1>
+
+            <motion.p
+              variants={fadeInUp}
+              className="text-xl text-gray-400 leading-relaxed"
+            >
               从企业服务到产教融合，从市场洞察到产业赋能
               <br className="hidden sm:block" />
               构建完整的出海服务生态
-            </p>
+            </motion.p>
           </motion.div>
         </div>
       </section>
 
-      {/* ==================== SOLUTIONS ==================== */}
+      {/* Solutions Sections */}
       {solutions.map((solution, index) => (
         <section
           key={solution.id}
           id={solution.id}
-          className={`section-padding ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}
+          className="py-24 lg:py-32 relative overflow-hidden"
         >
-          <div className="container-custom">
+          {index % 2 === 1 && (
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/10 to-transparent" />
+          )}
+
+          <div className="container mx-auto px-6 relative z-10">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
               {/* Content */}
               <motion.div
@@ -137,18 +170,18 @@ export default function SolutionsPage() {
                 transition={{ duration: 0.6 }}
                 className={index % 2 === 1 ? 'lg:order-2' : ''}
               >
-                <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-gray-100 mb-6">
+                <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6">
                   <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${solution.gradient} flex items-center justify-center`}>
                     <solution.icon className="w-4 h-4 text-white" />
                   </div>
-                  <span className="text-sm font-semibold text-gray-600">{solution.subtitle}</span>
+                  <span className="text-sm font-medium text-gray-400">{solution.subtitle}</span>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
                   {solution.title}
                 </h2>
 
-                <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed">
+                <p className="text-lg text-gray-400 mb-8 leading-relaxed">
                   {solution.description}
                 </p>
 
@@ -162,15 +195,15 @@ export default function SolutionsPage() {
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.1 }}
                     >
-                      <CheckCircle className="w-6 h-6 text-green-500 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700 text-base lg:text-lg">{feature}</span>
+                      <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                      <span className="text-gray-300">{feature}</span>
                     </motion.li>
                   ))}
                 </ul>
 
                 <Link
                   href="/contact"
-                  className={`group inline-flex items-center px-8 py-4 bg-gradient-to-r ${solution.gradient} text-white rounded-full font-semibold text-base hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300`}
+                  className={`group inline-flex items-center px-8 py-4 bg-gradient-to-r ${solution.gradient} text-white rounded-xl font-semibold hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300`}
                 >
                   咨询详情
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -185,7 +218,7 @@ export default function SolutionsPage() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className={index % 2 === 1 ? 'lg:order-1' : ''}
               >
-                <div className={`relative bg-gradient-to-br ${solution.gradient} rounded-[2rem] lg:rounded-[3rem] p-10 lg:p-12 text-white overflow-hidden`}>
+                <div className={`relative bg-gradient-to-br ${solution.gradient} rounded-3xl p-10 lg:p-12 text-white overflow-hidden`}>
                   {/* Decorative Elements */}
                   <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full translate-x-1/2 -translate-y-1/2" />
                   <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full -translate-x-1/2 translate-y-1/2" />
@@ -224,38 +257,45 @@ export default function SolutionsPage() {
         </section>
       ))}
 
-      {/* ==================== CTA ==================== */}
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative max-w-5xl mx-auto"
-          >
-            <div className="absolute inset-0 cta-gradient rounded-[2rem] lg:rounded-[3rem]" />
-            <div className="absolute top-0 left-0 w-48 h-48 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2" />
-            <div className="absolute bottom-0 right-0 w-72 h-72 bg-white/10 rounded-full translate-x-1/3 translate-y-1/3" />
+      {/* CTA Section */}
+      <section className="py-32 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-indigo-950/50 via-purple-950/50 to-indigo-950/50" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-600/20 rounded-full blur-[150px]" />
 
-            <div className="relative z-10 px-8 py-16 md:px-16 md:py-20 lg:py-24 text-center">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
-                不确定哪个方案适合您？
-              </h2>
-              <p className="text-lg md:text-xl text-white/80 mb-10 max-w-xl mx-auto">
-                让我们的专家为您定制专属解决方案
-              </p>
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+            className="max-w-3xl mx-auto text-center"
+          >
+            <motion.h2
+              variants={fadeInUp}
+              className="text-4xl md:text-5xl font-bold text-white mb-6"
+            >
+              不确定哪个方案适合您？
+            </motion.h2>
+            <motion.p
+              variants={fadeInUp}
+              className="text-xl text-gray-400 mb-12"
+            >
+              让我们的专家为您定制专属解决方案
+            </motion.p>
+            <motion.div variants={fadeInUp}>
               <Link
                 href="/contact"
-                className="group inline-flex items-center px-10 py-5 bg-white text-violet-600 rounded-full font-semibold text-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
+                className="group inline-flex items-center px-10 py-5 bg-white text-gray-900 rounded-xl font-semibold text-lg hover:bg-gray-100 transition-all duration-300"
               >
                 免费咨询
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </Link>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
-    </main>
+
+      <Footer />
+    </div>
   );
 }

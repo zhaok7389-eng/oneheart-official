@@ -3,6 +3,24 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, MapPin, MessageSquare, Send, CheckCircle, Clock, ArrowRight } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 }
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1
+    }
+  }
+};
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -29,57 +47,65 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="overflow-hidden">
-      {/* ==================== HERO ==================== */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-gradient">
-        {/* Background Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <motion.div
-            className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full"
-            style={{
-              background: 'radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%)',
-            }}
-            animate={{ scale: [1, 1.1, 1], rotate: [0, 45, 0] }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          />
-          <motion.div
-            className="absolute bottom-0 -left-32 w-[400px] h-[400px] rounded-full"
-            style={{
-              background: 'radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%)',
-            }}
-            animate={{ scale: [1.1, 1, 1.1] }}
-            transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </div>
+    <div className="bg-[#0a0a0f] min-h-screen">
+      <Navbar />
 
-        <div className="container-custom relative z-10">
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28">
+        {/* Background Effects */}
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900" />
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-indigo-600/15 rounded-full blur-[100px]" />
+
+        {/* Grid Pattern */}
+        <div
+          className="absolute inset-0 opacity-[0.02]"
+          style={{
+            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+                             linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+            backgroundSize: '64px 64px'
+          }}
+        />
+
+        <div className="container mx-auto px-6 relative z-10">
           <motion.div
             className="max-w-3xl mx-auto text-center"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
           >
-            <span className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-violet-700 bg-violet-100/80 backdrop-blur-sm rounded-full border border-violet-200/50 mb-6">
-              Contact Us
-            </span>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 tracking-tight leading-[1.1] mb-6">
-              与我们
-              <span className="bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient">
+            <motion.div
+              variants={fadeInUp}
+              className="inline-flex items-center px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full border border-white/10 mb-6"
+            >
+              <span className="text-indigo-400 text-sm font-medium">Contact Us</span>
+            </motion.div>
+
+            <motion.h1
+              variants={fadeInUp}
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6"
+            >
+              <span className="text-white">与我们</span>
+              <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                 取得联系
               </span>
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-600 leading-relaxed">
+            </motion.h1>
+
+            <motion.p
+              variants={fadeInUp}
+              className="text-xl text-gray-400 leading-relaxed"
+            >
               无论是商务咨询、合作洽谈还是其他问题
               <br className="hidden sm:block" />
               我们都期待与您沟通
-            </p>
+            </motion.p>
           </motion.div>
         </div>
       </section>
 
-      {/* ==================== CONTACT SECTION ==================== */}
-      <section className="section-padding bg-white">
-        <div className="container-custom">
+      {/* Contact Section */}
+      <section className="py-24 lg:py-32 relative overflow-hidden">
+        <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
             {/* Contact Form */}
             <motion.div
@@ -88,10 +114,10 @@ export default function ContactPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="inline-block text-sm font-semibold text-violet-600 tracking-[0.2em] uppercase mb-4">
+              <span className="text-indigo-400 text-sm font-medium tracking-wide uppercase mb-4 block">
                 Send Message
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-8">
+              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-8">
                 发送咨询
               </h2>
 
@@ -99,13 +125,13 @@ export default function ContactPage() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-3xl p-10 text-center border border-green-100"
+                  className="bg-gradient-to-br from-emerald-500/10 to-teal-500/10 rounded-2xl p-10 text-center border border-emerald-500/20"
                 >
-                  <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle className="w-10 h-10 text-green-600" />
+                  <div className="w-20 h-20 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-6">
+                    <CheckCircle className="w-10 h-10 text-emerald-400" />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">提交成功！</h3>
-                  <p className="text-gray-600 text-lg">
+                  <h3 className="text-2xl font-bold text-white mb-3">提交成功！</h3>
+                  <p className="text-gray-400 text-lg">
                     感谢您的咨询，我们会在1-2个工作日内与您联系。
                   </p>
                 </motion.div>
@@ -113,7 +139,7 @@ export default function ContactPage() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                      <label className="block text-sm font-semibold text-gray-300 mb-3">
                         姓名 *
                       </label>
                       <input
@@ -122,12 +148,12 @@ export default function ContactPage() {
                         required
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full px-5 py-4 rounded-2xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 outline-none transition-all text-base"
+                        className="w-full px-5 py-4 rounded-xl border border-white/10 bg-white/5 focus:bg-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all text-white placeholder-gray-500"
                         placeholder="您的姓名"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                      <label className="block text-sm font-semibold text-gray-300 mb-3">
                         公司名称
                       </label>
                       <input
@@ -135,7 +161,7 @@ export default function ContactPage() {
                         name="company"
                         value={formData.company}
                         onChange={handleChange}
-                        className="w-full px-5 py-4 rounded-2xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 outline-none transition-all text-base"
+                        className="w-full px-5 py-4 rounded-xl border border-white/10 bg-white/5 focus:bg-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all text-white placeholder-gray-500"
                         placeholder="您的公司"
                       />
                     </div>
@@ -143,7 +169,7 @@ export default function ContactPage() {
 
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                      <label className="block text-sm font-semibold text-gray-300 mb-3">
                         邮箱 *
                       </label>
                       <input
@@ -152,12 +178,12 @@ export default function ContactPage() {
                         required
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full px-5 py-4 rounded-2xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 outline-none transition-all text-base"
+                        className="w-full px-5 py-4 rounded-xl border border-white/10 bg-white/5 focus:bg-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all text-white placeholder-gray-500"
                         placeholder="your@email.com"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                      <label className="block text-sm font-semibold text-gray-300 mb-3">
                         手机号码
                       </label>
                       <input
@@ -165,32 +191,32 @@ export default function ContactPage() {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="w-full px-5 py-4 rounded-2xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 outline-none transition-all text-base"
+                        className="w-full px-5 py-4 rounded-xl border border-white/10 bg-white/5 focus:bg-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all text-white placeholder-gray-500"
                         placeholder="您的手机号"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-3">
+                    <label className="block text-sm font-semibold text-gray-300 mb-3">
                       咨询类型
                     </label>
                     <select
                       name="type"
                       value={formData.type}
                       onChange={handleChange}
-                      className="w-full px-5 py-4 rounded-2xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 outline-none transition-all text-base appearance-none cursor-pointer"
+                      className="w-full px-5 py-4 rounded-xl border border-white/10 bg-white/5 focus:bg-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all text-white appearance-none cursor-pointer"
                     >
-                      <option value="">请选择</option>
-                      <option value="enterprise">企业出海服务</option>
-                      <option value="education">校企合作</option>
-                      <option value="industry">产业服务</option>
-                      <option value="other">其他</option>
+                      <option value="" className="bg-[#16161d]">请选择</option>
+                      <option value="enterprise" className="bg-[#16161d]">企业出海服务</option>
+                      <option value="education" className="bg-[#16161d]">校企合作</option>
+                      <option value="industry" className="bg-[#16161d]">产业服务</option>
+                      <option value="other" className="bg-[#16161d]">其他</option>
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-3">
+                    <label className="block text-sm font-semibold text-gray-300 mb-3">
                       咨询内容 *
                     </label>
                     <textarea
@@ -199,14 +225,14 @@ export default function ContactPage() {
                       rows={5}
                       value={formData.message}
                       onChange={handleChange}
-                      className="w-full px-5 py-4 rounded-2xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 outline-none transition-all text-base resize-none"
+                      className="w-full px-5 py-4 rounded-xl border border-white/10 bg-white/5 focus:bg-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all text-white placeholder-gray-500 resize-none"
                       placeholder="请描述您的需求..."
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="group w-full px-8 py-5 bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-2xl font-semibold text-lg hover:shadow-xl hover:shadow-violet-500/25 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-3"
+                    className="group w-full px-8 py-5 bg-white text-gray-900 rounded-xl font-semibold text-lg hover:bg-gray-100 transition-all duration-300 flex items-center justify-center gap-3"
                   >
                     <Send className="w-5 h-5" />
                     提交咨询
@@ -223,10 +249,10 @@ export default function ContactPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <span className="inline-block text-sm font-semibold text-violet-600 tracking-[0.2em] uppercase mb-4">
+              <span className="text-indigo-400 text-sm font-medium tracking-wide uppercase mb-4 block">
                 Contact Info
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-8">
+              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-8">
                 联系方式
               </h2>
 
@@ -257,14 +283,15 @@ export default function ContactPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
-                    className="group flex items-start gap-5 p-6 bg-gray-50 rounded-3xl border border-gray-100 hover:border-violet-200 hover:shadow-lg hover:-translate-y-1 transition-all duration-500"
+                    whileHover={{ y: -4 }}
+                    className="group flex items-start gap-5 p-6 bg-white/[0.03] rounded-2xl border border-white/[0.06] hover:border-white/[0.12] transition-all duration-300"
                   >
                     <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.gradient} flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform`}>
                       <item.icon className="w-7 h-7 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900 text-lg mb-2">{item.title}</h3>
-                      <p className="text-gray-600 whitespace-pre-line leading-relaxed">{item.content}</p>
+                      <h3 className="font-bold text-white text-lg mb-2">{item.title}</h3>
+                      <p className="text-gray-400 whitespace-pre-line leading-relaxed">{item.content}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -276,9 +303,9 @@ export default function ContactPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
-                className="mt-8 relative overflow-hidden rounded-3xl"
+                className="mt-8 relative overflow-hidden rounded-2xl"
               >
-                <div className="absolute inset-0 cta-gradient" />
+                <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 to-purple-500/20" />
                 <div className="relative z-10 p-10 text-center">
                   <MapPin className="w-12 h-12 text-white/80 mx-auto mb-4" />
                   <h3 className="text-xl font-bold text-white mb-2">位于重庆市中心商务区</h3>
@@ -292,25 +319,39 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* ==================== FAQ ==================== */}
-      <section className="section-padding bg-gray-50">
-        <div className="container-custom">
+      {/* FAQ Section */}
+      <section className="py-24 lg:py-32 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/10 to-transparent" />
+
+        <div className="container mx-auto px-6 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            variants={staggerContainer}
             className="text-center mb-16"
           >
-            <span className="inline-block text-sm font-semibold text-violet-600 tracking-[0.2em] uppercase mb-4">
+            <motion.span
+              variants={fadeInUp}
+              className="text-indigo-400 text-sm font-medium tracking-wide uppercase mb-4 block"
+            >
               FAQ
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900">
+            </motion.span>
+            <motion.h2
+              variants={fadeInUp}
+              className="text-3xl sm:text-4xl md:text-5xl font-bold text-white"
+            >
               常见问题
-            </h2>
+            </motion.h2>
           </motion.div>
 
-          <div className="max-w-3xl mx-auto space-y-4">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+            className="max-w-3xl mx-auto space-y-4"
+          >
             {[
               { q: '咨询是否收费？', a: '初次咨询完全免费，我们会根据您的需求提供专业建议。' },
               { q: '多久能收到回复？', a: '我们会在1-2个工作日内通过邮件或电话与您联系。' },
@@ -318,22 +359,21 @@ export default function ContactPage() {
             ].map((item, i) => (
               <motion.div
                 key={item.q}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-white rounded-2xl p-6 lg:p-8 border border-gray-100"
+                variants={fadeInUp}
+                className="bg-white/[0.03] rounded-2xl p-6 lg:p-8 border border-white/[0.06]"
               >
-                <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-3">
-                  <MessageSquare className="w-5 h-5 text-violet-500" />
+                <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-3">
+                  <MessageSquare className="w-5 h-5 text-indigo-400" />
                   {item.q}
                 </h3>
-                <p className="text-gray-600 pl-8">{item.a}</p>
+                <p className="text-gray-400 pl-8">{item.a}</p>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
-    </main>
+
+      <Footer />
+    </div>
   );
 }
