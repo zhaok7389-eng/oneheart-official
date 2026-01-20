@@ -7,8 +7,8 @@ import { Mail, MapPin } from 'lucide-react';
 export default function Footer() {
   return (
     <footer className="border-t border-white/[0.06] pt-16 pb-8 bg-[#0a0a0f]">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Company Info */}
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center group mb-4">

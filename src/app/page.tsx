@@ -107,19 +107,19 @@ export default function HomePage() {
         )}
 
         {/* Main Content - Grid Layout */}
-        <div className="relative z-10 container mx-auto px-6 min-h-screen flex items-center">
-          <div className="grid lg:grid-cols-2 gap-12 items-center w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 min-h-screen flex items-center">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full">
             {/* Left Side - Text Content */}
             <motion.div
               initial="hidden"
               animate="visible"
               variants={staggerContainer}
-              className="text-left"
+              className="text-center lg:text-left"
             >
               <motion.div
                 variants={fadeInUp}
                 transition={{ duration: 0.6 }}
-                className="mb-8 inline-flex items-center px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full border border-white/10"
+                className="mb-6 inline-flex items-center px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full border border-white/10"
               >
                 <span className="w-2 h-2 bg-indigo-400 rounded-full mr-3 animate-pulse" />
                 <span className="text-gray-400 text-sm font-medium">
@@ -130,7 +130,7 @@ export default function HomePage() {
               <motion.h1
                 variants={fadeInUp}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="text-5xl md:text-6xl lg:text-7xl font-bold mb-4 leading-[1.1] tracking-tight"
+                className="text-5xl md:text-7xl font-bold mb-6 leading-[1.1] tracking-tight"
               >
                 <span className="text-white block">用心出海</span>
                 <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent block">
@@ -141,7 +141,7 @@ export default function HomePage() {
               <motion.p
                 variants={fadeInUp}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-xl text-gray-400 mb-8 max-w-lg leading-relaxed"
+                className="text-xl md:text-2xl text-gray-400 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed"
               >
                 为出海企业提供智能决策支持，让全球化增长更确定。从市场洞察到落地执行，全链路赋能您的出海之旅。
               </motion.p>
@@ -149,7 +149,7 @@ export default function HomePage() {
               <motion.div
                 variants={fadeInUp}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="flex flex-col sm:flex-row gap-4"
+                className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
               >
                 <Link
                   href="/contact"
@@ -171,15 +171,15 @@ export default function HomePage() {
               <motion.div
                 variants={fadeInUp}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="mt-16 flex gap-12"
+                className="mt-12 flex gap-8 md:gap-12 justify-center lg:justify-start"
               >
                 {[
                   { number: '500万+', label: '年GMV支持' },
                   { number: '3+', label: '国际市场' },
                   { number: '100+', label: '服务品牌' },
                 ].map((stat, i) => (
-                  <div key={i}>
-                    <div className="text-2xl font-bold text-white mb-1">{stat.number}</div>
+                  <div key={i} className="text-center lg:text-left">
+                    <div className="text-2xl md:text-3xl font-bold text-white mb-1">{stat.number}</div>
                     <div className="text-sm text-gray-500">{stat.label}</div>
                   </div>
                 ))}
@@ -207,16 +207,16 @@ export default function HomePage() {
       </section>
 
       {/* Core Capabilities Section */}
-      <section className="py-32 relative overflow-hidden">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/10 to-transparent" />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={staggerContainer}
-            className="text-center mb-20"
+            className="text-center mb-16"
           >
             <motion.p
               variants={fadeInUp}
@@ -226,7 +226,7 @@ export default function HomePage() {
             </motion.p>
             <motion.h2
               variants={fadeInUp}
-              className="text-4xl md:text-5xl font-bold text-white mb-6"
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
             >
               我们的核心能力
             </motion.h2>
@@ -237,7 +237,7 @@ export default function HomePage() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={staggerContainer}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto"
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
             {[
               {
@@ -285,8 +285,8 @@ export default function HomePage() {
       </section>
 
       {/* Services Section */}
-      <section className="py-32 relative overflow-hidden">
-        <div className="container mx-auto px-6">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -302,13 +302,13 @@ export default function HomePage() {
             </motion.p>
             <motion.h2
               variants={fadeInUp}
-              className="text-4xl md:text-5xl font-bold text-white mb-6"
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
             >
               全方位出海服务
             </motion.h2>
             <motion.p
               variants={fadeInUp}
-              className="text-xl text-gray-400 max-w-2xl mx-auto"
+              className="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto"
             >
               从市场洞察到落地执行，为您提供一站式出海解决方案
             </motion.p>
@@ -319,7 +319,7 @@ export default function HomePage() {
             whileInView="visible"
             viewport={{ once: true }}
             variants={staggerContainer}
-            className="max-w-5xl mx-auto grid md:grid-cols-3 gap-6"
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
             {[
               {
@@ -366,16 +366,16 @@ export default function HomePage() {
       </section>
 
       {/* Three-Domain Empowerment Section */}
-      <section className="py-32 relative overflow-hidden">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-950/10 to-transparent" />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={staggerContainer}
-            className="text-center mb-20"
+            className="text-center mb-16"
           >
             <motion.p
               variants={fadeInUp}
@@ -385,13 +385,13 @@ export default function HomePage() {
             </motion.p>
             <motion.h2
               variants={fadeInUp}
-              className="text-4xl md:text-5xl font-bold text-white mb-6"
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
             >
               三域协同
             </motion.h2>
             <motion.p
               variants={fadeInUp}
-              className="text-xl text-gray-400 max-w-2xl mx-auto"
+              className="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto"
             >
               商业创收 · 教育育人 · 产业升级 —— 构建跨境电商价值闭环
             </motion.p>
@@ -402,7 +402,7 @@ export default function HomePage() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={staggerContainer}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto"
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
             {[
               {
@@ -458,8 +458,8 @@ export default function HomePage() {
       </section>
 
       {/* Partners Section */}
-      <section className="py-24 relative overflow-hidden border-t border-white/[0.06]">
-        <div className="container mx-auto px-6">
+      <section className="py-20 lg:py-24 relative overflow-hidden border-t border-white/[0.06]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -495,12 +495,12 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-32 relative overflow-hidden">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
         {/* Background Gradient */}
         <div className="absolute inset-0 bg-gradient-to-r from-indigo-950/50 via-purple-950/50 to-indigo-950/50" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-600/20 rounded-full blur-[150px]" />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -510,7 +510,7 @@ export default function HomePage() {
           >
             <motion.h2
               variants={fadeInUp}
-              className="text-4xl md:text-5xl font-bold text-white mb-6"
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
             >
               准备好开启
               <br />

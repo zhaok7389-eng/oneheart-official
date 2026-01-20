@@ -64,7 +64,7 @@ export default function PartnersPage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28">
+      <section className="relative pt-32 pb-16 lg:pt-40 lg:pb-20">
         {/* Background Effects */}
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900" />
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px]" />
@@ -80,7 +80,7 @@ export default function PartnersPage() {
           }}
         />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             className="max-w-3xl mx-auto text-center"
             initial="hidden"
@@ -96,7 +96,7 @@ export default function PartnersPage() {
 
             <motion.h1
               variants={fadeInUp}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6"
+              className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6"
             >
               <span className="text-white">携手共创</span>
               <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
@@ -106,7 +106,7 @@ export default function PartnersPage() {
 
             <motion.p
               variants={fadeInUp}
-              className="text-xl text-gray-400 leading-relaxed"
+              className="text-xl md:text-2xl text-gray-400 leading-relaxed"
             >
               与优秀的合作伙伴一起
               <br className="hidden sm:block" />
@@ -117,10 +117,10 @@ export default function PartnersPage() {
       </section>
 
       {/* Achievements Section */}
-      <section className="py-20 lg:py-28 relative overflow-hidden">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/20 to-transparent" />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -154,14 +154,14 @@ export default function PartnersPage() {
       </section>
 
       {/* Partners List Section */}
-      <section className="py-24 lg:py-32 relative overflow-hidden">
-        <div className="container mx-auto px-6">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={staggerContainer}
-            className="text-center mb-16 lg:mb-20"
+            className="text-center mb-16"
           >
             <motion.span
               variants={fadeInUp}
@@ -171,13 +171,13 @@ export default function PartnersPage() {
             </motion.span>
             <motion.h2
               variants={fadeInUp}
-              className="text-3xl sm:text-4xl md:text-5xl font-bold text-white"
+              className="text-3xl md:text-5xl font-bold text-white"
             >
               合作伙伴
             </motion.h2>
           </motion.div>
 
-          <div className="space-y-16 lg:space-y-20">
+          <div className="space-y-16">
             {partners.map((category) => (
               <div key={category.category}>
                 <motion.div
@@ -193,7 +193,7 @@ export default function PartnersPage() {
                   <h3 className="text-2xl lg:text-3xl font-bold text-white">{category.category}</h3>
                 </motion.div>
 
-                <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+                <div className="grid md:grid-cols-2 gap-8">
                   {category.items.map((partner, index) => (
                     <motion.div
                       key={partner.name}
@@ -238,11 +238,11 @@ export default function PartnersPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-32 relative overflow-hidden">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-indigo-950/50 via-purple-950/50 to-indigo-950/50" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-600/20 rounded-full blur-[150px]" />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -252,13 +252,13 @@ export default function PartnersPage() {
           >
             <motion.h2
               variants={fadeInUp}
-              className="text-4xl md:text-5xl font-bold text-white mb-6"
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
             >
               期待与您携手合作
             </motion.h2>
             <motion.p
               variants={fadeInUp}
-              className="text-xl text-gray-400 mb-12"
+              className="text-xl md:text-2xl text-gray-400 mb-12"
             >
               无论您是企业、高校还是产业机构，我们都期待与您建立合作关系
             </motion.p>

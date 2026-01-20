@@ -39,8 +39,8 @@ export default function Navbar() {
           : 'bg-transparent'
       }`}
     >
-      <nav className="container mx-auto px-6">
-        <div className="flex items-center justify-between h-16">
+      <nav className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center group">
             <div className="relative h-8 w-auto">

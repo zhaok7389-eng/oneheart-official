@@ -28,7 +28,7 @@ export default function AboutPage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28">
+      <section className="relative pt-32 pb-16 lg:pt-40 lg:pb-20">
         {/* Background Effects */}
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900" />
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px]" />
@@ -44,7 +44,7 @@ export default function AboutPage() {
           }}
         />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             className="max-w-3xl mx-auto text-center"
             initial="hidden"
@@ -60,7 +60,7 @@ export default function AboutPage() {
 
             <motion.h1
               variants={fadeInUp}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6"
+              className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6"
             >
               <span className="text-white">关于</span>
               <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent ml-2">
@@ -70,7 +70,7 @@ export default function AboutPage() {
 
             <motion.p
               variants={fadeInUp}
-              className="text-xl text-gray-400 leading-relaxed"
+              className="text-xl md:text-2xl text-gray-400 leading-relaxed"
             >
               用心出海，智见全球
               <br className="hidden sm:block" />
@@ -81,8 +81,8 @@ export default function AboutPage() {
       </section>
 
       {/* Company Intro Section */}
-      <section className="py-24 lg:py-32 relative overflow-hidden">
-        <div className="container mx-auto px-6">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             {/* Left Content */}
             <motion.div
@@ -145,16 +145,16 @@ export default function AboutPage() {
       </section>
 
       {/* Mission Vision Values Section */}
-      <section className="py-24 lg:py-32 relative overflow-hidden">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/10 to-transparent" />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={staggerContainer}
-            className="text-center mb-16 lg:mb-20"
+            className="text-center mb-16"
           >
             <motion.span
               variants={fadeInUp}
@@ -164,7 +164,7 @@ export default function AboutPage() {
             </motion.span>
             <motion.h2
               variants={fadeInUp}
-              className="text-3xl sm:text-4xl md:text-5xl font-bold text-white"
+              className="text-3xl md:text-5xl font-bold text-white"
             >
               使命·愿景·价值观
             </motion.h2>
@@ -175,7 +175,7 @@ export default function AboutPage() {
             whileInView="visible"
             viewport={{ once: true }}
             variants={staggerContainer}
-            className="grid md:grid-cols-3 gap-6 lg:gap-8"
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
             {[
               {
@@ -233,14 +233,14 @@ export default function AboutPage() {
       </section>
 
       {/* Team Section */}
-      <section className="py-24 lg:py-32 relative overflow-hidden">
-        <div className="container mx-auto px-6">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={staggerContainer}
-            className="text-center mb-16 lg:mb-20"
+            className="text-center mb-16"
           >
             <motion.span
               variants={fadeInUp}
@@ -250,13 +250,13 @@ export default function AboutPage() {
             </motion.span>
             <motion.h2
               variants={fadeInUp}
-              className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6"
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
             >
               专业团队
             </motion.h2>
             <motion.p
               variants={fadeInUp}
-              className="text-lg text-gray-400 max-w-2xl mx-auto"
+              className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto"
             >
               汇聚跨境电商、数据分析、市场研究等领域的精英人才
             </motion.p>
@@ -267,7 +267,7 @@ export default function AboutPage() {
             whileInView="visible"
             viewport={{ once: true }}
             variants={staggerContainer}
-            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8"
           >
             {[
               { title: '跨境电商专家', desc: '深耕行业多年，洞悉全球市场', gradient: 'from-violet-500 to-purple-500' },
@@ -293,11 +293,11 @@ export default function AboutPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-32 relative overflow-hidden">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-indigo-950/50 via-purple-950/50 to-indigo-950/50" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-600/20 rounded-full blur-[150px]" />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -307,13 +307,13 @@ export default function AboutPage() {
           >
             <motion.h2
               variants={fadeInUp}
-              className="text-4xl md:text-5xl font-bold text-white mb-6"
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
             >
               加入我们，共创未来
             </motion.h2>
             <motion.p
               variants={fadeInUp}
-              className="text-xl text-gray-400 mb-12"
+              className="text-xl md:text-2xl text-gray-400 mb-12"
             >
               期待与您携手，助力更多中国品牌走向世界
             </motion.p>

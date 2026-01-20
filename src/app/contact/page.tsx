@@ -51,7 +51,7 @@ export default function ContactPage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28">
+      <section className="relative pt-32 pb-16 lg:pt-40 lg:pb-20">
         {/* Background Effects */}
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900" />
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px]" />
@@ -67,7 +67,7 @@ export default function ContactPage() {
           }}
         />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             className="max-w-3xl mx-auto text-center"
             initial="hidden"
@@ -83,7 +83,7 @@ export default function ContactPage() {
 
             <motion.h1
               variants={fadeInUp}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6"
+              className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6"
             >
               <span className="text-white">与我们</span>
               <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
@@ -93,7 +93,7 @@ export default function ContactPage() {
 
             <motion.p
               variants={fadeInUp}
-              className="text-xl text-gray-400 leading-relaxed"
+              className="text-xl md:text-2xl text-gray-400 leading-relaxed"
             >
               无论是商务咨询、合作洽谈还是其他问题
               <br className="hidden sm:block" />
@@ -104,8 +104,8 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Section */}
-      <section className="py-24 lg:py-32 relative overflow-hidden">
-        <div className="container mx-auto px-6">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
             {/* Contact Form */}
             <motion.div
@@ -320,10 +320,10 @@ export default function ContactPage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-24 lg:py-32 relative overflow-hidden">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/10 to-transparent" />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -339,7 +339,7 @@ export default function ContactPage() {
             </motion.span>
             <motion.h2
               variants={fadeInUp}
-              className="text-3xl sm:text-4xl md:text-5xl font-bold text-white"
+              className="text-3xl md:text-5xl font-bold text-white"
             >
               常见问题
             </motion.h2>

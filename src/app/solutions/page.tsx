@@ -97,7 +97,7 @@ export default function SolutionsPage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28">
+      <section className="relative pt-32 pb-16 lg:pt-40 lg:pb-20">
         {/* Background Effects */}
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900" />
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px]" />
@@ -113,7 +113,7 @@ export default function SolutionsPage() {
           }}
         />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             className="max-w-3xl mx-auto text-center"
             initial="hidden"
@@ -129,7 +129,7 @@ export default function SolutionsPage() {
 
             <motion.h1
               variants={fadeInUp}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6"
+              className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6"
             >
               <span className="text-white">全方位</span>
               <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
@@ -139,7 +139,7 @@ export default function SolutionsPage() {
 
             <motion.p
               variants={fadeInUp}
-              className="text-xl text-gray-400 leading-relaxed"
+              className="text-xl md:text-2xl text-gray-400 leading-relaxed"
             >
               从企业服务到产教融合，从市场洞察到产业赋能
               <br className="hidden sm:block" />
@@ -154,13 +154,13 @@ export default function SolutionsPage() {
         <section
           key={solution.id}
           id={solution.id}
-          className="py-24 lg:py-32 relative overflow-hidden"
+          className="py-20 lg:py-24 relative overflow-hidden"
         >
           {index % 2 === 1 && (
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/10 to-transparent" />
           )}
 
-          <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
               {/* Content */}
               <motion.div
@@ -258,11 +258,11 @@ export default function SolutionsPage() {
       ))}
 
       {/* CTA Section */}
-      <section className="py-32 relative overflow-hidden">
+      <section className="py-20 lg:py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-indigo-950/50 via-purple-950/50 to-indigo-950/50" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-600/20 rounded-full blur-[150px]" />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -272,13 +272,13 @@ export default function SolutionsPage() {
           >
             <motion.h2
               variants={fadeInUp}
-              className="text-4xl md:text-5xl font-bold text-white mb-6"
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
             >
               不确定哪个方案适合您？
             </motion.h2>
             <motion.p
               variants={fadeInUp}
-              className="text-xl text-gray-400 mb-12"
+              className="text-xl md:text-2xl text-gray-400 mb-12"
             >
               让我们的专家为您定制专属解决方案
             </motion.p>
